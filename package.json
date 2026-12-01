@@ -1,0 +1,42 @@
+{
+  "name": "corepulse",
+  "version": "1.0.0",
+  "description": "HIIT and core workout timer",
+  "author": "CorePulse",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor-community/keep-awake": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.corepulse.app",
+    "productName": "CorePulse",
+    "files": [
+      "electron/**",
+      "www/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "nsis": {
+      "artifactName": "CorePulse-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "CorePulse-Portable-${version}.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.ico"
+    }
+  }
+}
